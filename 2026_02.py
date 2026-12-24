@@ -18,8 +18,7 @@ def ints(line):
     return [int(n) for n in re.findall(r"-?\d+", line)]
 
 
-def part1(lines):
-  line = lines[0]
+def part1(line):
   distance = 0
   previous = 0
   for i in line:
@@ -32,9 +31,11 @@ def part1(lines):
   return distance
 
 
-def part2(lines):
-    return sum(sum(ints(line)) for line in lines)
+def part2(line):
+  order = ['r', 'v', 'b', 'g', 'y', 'o']
+  ordered = sorted(line, key=order.index)
+  return part1(ordered)
 
 
-print("Part 1:", part1(lines))
-print("Part 2:", part2(lines))
+print("Part 1:", part1(lines[0]))
+print("Part 2:", part2(lines[0]))
