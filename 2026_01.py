@@ -20,7 +20,10 @@ def part1(lines):
 
 
 def part2(lines):
-    return sum(sum(ints(line)) for line in lines)
+    count = Counter(lines)
+    triple_commons_map = count.most_common()[-3:]
+    triple_commons = [int(i[0]) for i in triple_commons_map]
+    return math.prod(triple_commons)
 
 
 print("Part 1:", part1(lines))
