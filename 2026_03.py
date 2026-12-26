@@ -42,7 +42,28 @@ def part1(lines):
 
 
 def part2(lines):
-    return sum(sum(ints(line)) for line in lines)
+    matrix = parse_matrix()
+    width = len(matrix[0])
+    height = len(matrix)
+    print(str(width) + '/' + str(height))
+
+    for y, row in enumerate(matrix):
+      if len(row) != width:
+        print(f"Line {y + 1}: {len(row)} chars (expected {width})")
+  
+    found = 0
+    for y, line in enumerate(matrix):
+      for x, column in enumerate(line):
+        if column == '#':
+          max_square_size = min(width - x, height - y)
+          for i in range(1, max_square_size):
+            for rotation in range(0, min(width - x - i, height - y - i)):
+              corner_2 = matrix[y + i + rotation][x - rotation]
+              corner_3 = matrix[y + rotation][x + i - rotation]
+              corner_4 = matrix[y + i + rotation][x + i - rotation]
+              if corner_2 + corner_3 + corner_4 == '###':
+                found += 1
+    return found
 
 
 print("Part 1:", part1(lines))
