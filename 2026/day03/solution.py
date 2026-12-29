@@ -1,11 +1,29 @@
+#
+# Advent of Code
+# Copyright (C) 2024-2026 Adrien BRICCHI
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as
+# published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+
 import re
 import sys
-
-# Paste your puzzle input into the Input tab, then press Run.
-lines = sys.stdin.read().splitlines()
+from pathlib import Path
 
 
-def parse_matrix():
+def parse_matrix(lines):
     matrix = []
     for line in lines:
         line_parsed = []
@@ -26,7 +44,7 @@ def ints(line):
 
 
 def part1(lines):
-    matrix = parse_matrix()
+    matrix = parse_matrix(lines)
     width = len(matrix[0])
     height = len(matrix)
     print(str(width) + '/' + str(height))
@@ -42,7 +60,7 @@ def part1(lines):
 
 
 def part2(lines):
-    matrix = parse_matrix()
+    matrix = parse_matrix(lines)
     width = len(matrix[0])
     height = len(matrix)
     print(str(width) + '/' + str(height))
@@ -66,5 +84,8 @@ def part2(lines):
     return found
 
 
-print("Part 1:", part1(lines))
-print("Part 2:", part2(lines))
+if __name__ == "__main__":
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("input.csv")
+    lines = path.read_text().splitlines()
+    print("Part 1:", part1(lines))
+    print("Part 2:", part2(lines))

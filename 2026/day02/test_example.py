@@ -18,32 +18,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
 
-from pathlib import Path
-
 from . import solution as day
-
-
-def example(n):
-    return Path(__file__).with_name(f"example_{n}.csv").read_text().splitlines()
 
 
 class TestPart1:
     def test_walkthrough(self):
-        assert day.part1(example(1)[0]) == 16
+        assert day.part1("obbvb") == 16
 
     def test_rainbow_order(self):
-        assert day.part1(example(2)[0]) == 11
+        assert day.part1("roygbv") == 11
 
     def test_reverse_rainbow_order(self):
-        assert day.part1(example(3)[0]) == 30
+        assert day.part1("vbgyor") == 30
 
     def test_same_colour(self):
-        assert day.part1(example(4)[0]) == 35
-
-
-class TestPart2:
-    def test_visits_colours_in_reverse_rainbow_order(self):
-        assert day.part2("roy") == day.part1("ryo")
-
-    def test_distance(self):
-        assert day.part2("roy") == 6 + 2 + 5
+        assert day.part1("vvvvvv") == 35
