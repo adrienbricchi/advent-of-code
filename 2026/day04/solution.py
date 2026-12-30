@@ -26,9 +26,6 @@ from pathlib import Path
 from tqdm import tqdm
 
 
-alphabet = ['r', 'o', 'y', 'g', 'b', 'v',]
-
-
 def generate_regexp(command):
     pattern = r"(?:"
     for letter in command:
@@ -48,10 +45,14 @@ def part1(lines):
     progress = tqdm(lines)
     for line in progress:
         found = False
-        sub_alphabet = set(line) - {"?"}
-        min_command_length = max(len(sub_alphabet), 1)
-        for i in range(min_command_length, len(line) + 1):
-            possible_commands = ["".join(word) for word in product(sub_alphabet, repeat=i)]
+
+        alphabet = set(line)
+        alphabet.discard("?")
+        if len(alphabet) == 0:
+            alphabet = {'r'}
+
+        for i in range(len(alphabet), len(line) + 1):
+            possible_commands = ["".join(word) for word in product(alphabet, repeat=i)]
             for command in possible_commands:
                 if re.fullmatch(generate_regexp(command), pad_to_multiple(line, len(command))):
                     count += len(command)
