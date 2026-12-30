@@ -65,12 +65,33 @@ def part1(lines):
     return count
 
 
-def part2(lines):
-    return 0
+def part2(line):
+
+    result = None
+    for i in range(6, len(line) + 1):
+        chunks = [line[start:start + i] for start in range(0, len(line), i)]
+
+        found = True
+        command = ""
+        for y in range(0, i):
+            letters = {chunk[y] for chunk in chunks if y < len(chunk)}
+            letters.discard("?")
+            if len(set(letters)) > 1:
+                found = False
+            elif len(letters) == 1:
+                command += letters.pop()
+            elif len(letters) == 0:
+                command += "r"
+        if found:
+            result = command
+            break
+
+    # print(result)
+    return len(result)
 
 
 if __name__ == "__main__":
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("input.csv")
     lines = path.read_text().splitlines()
     print("Part 1:", part1(lines))
-    print("Part 2:", part2(lines))
+    print("Part 2:", part2("".join(lines)))

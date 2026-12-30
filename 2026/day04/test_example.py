@@ -51,3 +51,50 @@ class TestPart1:
 
     def test_fully_illegible(self):
         assert day.part1(["???"]) == 1
+
+
+class TestPart2:
+    def test_example(self):
+        assert day.part2(cleandoc("""
+            rro??
+            ?g
+            ?g???
+            ??r?????
+            ??g?
+            ??
+            yy?v?o
+            ???v
+            b?g??
+            ?y??v?or
+            ????r?o
+            ??
+            ?????
+            ?r??v?r
+            """).splitlines()) == 16
+
+    def test_repeated_pattern(self):
+        assert day.part2(["rgbrgbrgbr"]) == 3
+
+    def test_repeated_pattern_split_across_lines(self):
+        assert day.part2(["rgb", "rg", "brgbr"]) == 3
+
+    def test_one_illegible_colour(self):
+        assert day.part2(["?rv"]) == 2
+
+    def test_five_instructions(self):
+        assert day.part2(["o??v???y"]) == 5
+
+    def test_five_instructions_split_across_lines(self):
+        assert day.part2(["o??", "v???y"]) == 5
+
+    def test_four_instructions(self):
+        assert day.part2(["??bg?v??"]) == 4
+
+    def test_single_known_colour(self):
+        assert day.part2(["??b?????"]) == 1
+
+    def test_fully_illegible(self):
+        assert day.part2(["???"]) == 1
+
+    def test_fully_illegible_split_across_lines(self):
+        assert day.part2(["?", "??"]) == 1
