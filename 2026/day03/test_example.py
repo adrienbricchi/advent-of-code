@@ -55,6 +55,44 @@ class TestPart1:
 class TestPart2:
     def test_example_1(self):
         assert day.part2(cleandoc("""
+            #...#
+            .....
+            .....
+            .....
+            #...#
+            """).splitlines()) == 1
+
+    def test_example_2(self):
+        assert day.part2(cleandoc("""
+            .#...
+            ....#
+            .....
+            #....
+            ...#.
+            """).splitlines()) == 1
+
+    def test_example_3(self):
+        assert day.part2(cleandoc("""
+            ..#..
+            .....
+            #...#
+            .....
+            ..#..
+            """).splitlines()) == 1
+
+    def test_example_4(self):
+        assert day.part2(cleandoc("""
+            ....#..
+            .......
+            #......
+            .......
+            ......#
+            .......
+            ..#....
+            """).splitlines()) == 1
+
+    def test_example_5(self):
+        assert day.part2(cleandoc("""
             ..#....
             ....#..
             .#....#
@@ -64,7 +102,7 @@ class TestPart2:
             ....#..
             """).splitlines()) == 6
 
-    def test_example_2(self):
+    def test_example_6(self):
         assert day.part2(cleandoc("""
             #.###
             .##.#
@@ -73,7 +111,7 @@ class TestPart2:
             .##.#
             """).splitlines()) == 5
 
-    def test_example_3(self):
+    def test_example_7(self):
         assert day.part2(cleandoc("""
             #######
             #######

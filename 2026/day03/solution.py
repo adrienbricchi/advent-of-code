@@ -54,7 +54,10 @@ def part1(lines):
         if column == '#':
           max_square_size = min(width - x, height - y)
           for i in range(1, max_square_size):
-            if matrix[y + i][x] == '#' and matrix[y][x + i] == '#' and matrix[y + i][x + i] == '#':
+            corner_1 = matrix[y + i][x]
+            corner_2 = matrix[y][x + i]
+            corner_3 = matrix[y + i][x + i]
+            if corner_1 + corner_2 + corner_3 == '###':
               found += 1
     return found
 
@@ -73,14 +76,30 @@ def part2(lines):
     for y, line in enumerate(matrix):
       for x, column in enumerate(line):
         if column == '#':
-          max_square_size = min(width - x, height - y)
-          for i in range(1, max_square_size):
-            for rotation in range(0, min(width - x - i, height - y - i)):
-              corner_2 = matrix[y + i + rotation][x - rotation]
-              corner_3 = matrix[y + rotation][x + i - rotation]
-              corner_4 = matrix[y + i + rotation][x + i - rotation]
+          for i in range(1, width - x):
+            for rotation in range(0, min(width, height)):
+
+              corner_2_x = x - rotation
+              corner_2_y = y + i
+              corner_3_x = x + i
+              corner_3_y = y + rotation
+              corner_4_x = x + i - rotation
+              corner_4_y = y + i + rotation
+
+              x_less_than_0 = corner_2_x < 0 or corner_3_x < 0 or corner_4_x < 0
+              y_less_than_0 = corner_2_y < 0 or corner_3_y < 0 or corner_4_y < 0
+              x_overflow = corner_2_x >= width or corner_3_x >= width or corner_4_x >= width
+              y_overflow = corner_2_y >= height or corner_3_y >= height or corner_4_y >= height
+              if x_less_than_0 or y_less_than_0 or x_overflow or y_overflow:
+                  continue
+
+              corner_2 = matrix[corner_2_y][corner_2_x]
+              corner_3 = matrix[corner_3_y][corner_3_x]
+              corner_4 = matrix[corner_4_y][corner_4_x]
+
               if corner_2 + corner_3 + corner_4 == '###':
                 found += 1
+
     return found
 
 
