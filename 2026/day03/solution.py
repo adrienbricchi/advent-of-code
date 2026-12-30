@@ -39,15 +39,10 @@ def print_matrix(matrix):
         print("".join([str(x) for x in line]))
 
 
-def ints(line):
-    return [int(n) for n in re.findall(r"-?\d+", line)]
-
-
 def part1(lines):
     matrix = parse_matrix(lines)
     width = len(matrix[0])
     height = len(matrix)
-    print(str(width) + '/' + str(height))
     found = 0
     for y, line in enumerate(matrix):
       for x, column in enumerate(line):
@@ -66,7 +61,6 @@ def part2(lines):
     matrix = parse_matrix(lines)
     width = len(matrix[0])
     height = len(matrix)
-    print(str(width) + '/' + str(height))
 
     for y, row in enumerate(matrix):
       if len(row) != width:
@@ -76,7 +70,7 @@ def part2(lines):
     for y, line in enumerate(matrix):
       for x, column in enumerate(line):
         if column == '#':
-          for i in range(1, width - x):
+          for i in range(1, min(width - x, height - y)):
             for rotation in range(0, min(width, height)):
 
               corner_2_x = x - rotation
